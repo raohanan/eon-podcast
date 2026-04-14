@@ -1,0 +1,490 @@
+/* ============================================================
+   FLOATING NAVBAR — Ultra-Premium Apple Glassmorphism
+   ============================================================ */
+
+/* Google Fonts — sleek, modern typeface */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* === Wrapper === */
+.floating-navbar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  pointer-events: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* === Main Navbar === */
+.floating-navbar {
+  pointer-events: auto;
+  position: relative;
+  margin: 16px 24px 0 24px;
+  padding: 0 6px;
+  border-radius: 9999px;
+
+  /* Heavy frosted glass */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+
+  /* Subtle 1px cut-glass inner border */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    /* Inner highlight for gloss */
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    /* Soft diffused drop shadow */
+    0 8px 32px -8px rgba(0, 0, 0, 0.5),
+    0 4px 16px -4px rgba(0, 0, 0, 0.3),
+    /* Outer glow halo */
+    0 0 80px -20px rgba(255, 255, 255, 0.06);
+
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-navbar--scrolled {
+  margin-top: 10px;
+  margin-left: 48px;
+  margin-right: 48px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 12px 48px -12px rgba(0, 0, 0, 0.6),
+    0 4px 24px -4px rgba(0, 0, 0, 0.35),
+    0 0 100px -30px rgba(255, 255, 255, 0.08);
+}
+
+/* Decorative glossy highlight along the top of the pill */
+.floating-navbar__shine {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 30%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.3) 70%,
+    transparent 100%
+  );
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+/* === Inner Layout (Flexbox) === */
+.floating-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 16px;
+}
+
+/* === Logo (Left) === */
+.floating-navbar__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.floating-navbar__logo:hover {
+  opacity: 0.85;
+}
+
+.floating-navbar__logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* === Navigation Links (Center) === */
+.floating-navbar__links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (min-width: 900px) {
+  .floating-navbar__links {
+    display: flex;
+  }
+}
+
+.floating-navbar__link {
+  position: relative;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* Glossy pill hover background */
+.floating-navbar__link-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.floating-navbar__link:hover .floating-navbar__link-bg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.floating-navbar__link--active .floating-navbar__link-bg {
+  opacity: 1;
+  transform: scale(1);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+}
+
+/* Link text */
+.floating-navbar__link-text {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.floating-navbar__link:hover .floating-navbar__link-text {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.floating-navbar__link--active .floating-navbar__link-text {
+  color: #fff;
+}
+
+/* === Right Side Actions === */
+.floating-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Cart icon button */
+.floating-navbar__cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-navbar__cart:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.05);
+}
+
+.floating-navbar__cart-icon {
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease;
+}
+
+.floating-navbar__cart:hover .floating-navbar__cart-icon {
+  color: #fff;
+}
+
+/* === Glowing CTA Button === */
+.floating-navbar__cta {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  text-decoration: none;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 900px) {
+  .floating-navbar__cta {
+    display: flex;
+  }
+}
+
+/* Glow effect behind the CTA */
+.floating-navbar__cta-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(180, 200, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.floating-navbar__cta:hover .floating-navbar__cta-glow {
+  opacity: 1;
+}
+
+.floating-navbar__cta:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 0 20px -4px rgba(255, 255, 255, 0.2),
+    0 0 40px -8px rgba(180, 200, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.floating-navbar__cta-text {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* === Mobile Hamburger === */
+.floating-navbar__hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 900px) {
+  .floating-navbar__hamburger {
+    display: none;
+  }
+}
+
+.floating-navbar__hamburger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.floating-navbar__hamburger-icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+.floating-mobile-menu {
+  pointer-events: none;
+  position: fixed;
+  top: 72px;
+  left: 24px;
+  right: 24px;
+  z-index: 9998;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 30, 0.92) 0%,
+    rgba(15, 15, 22, 0.96) 100%
+  );
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 80px -20px rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+  transform: translateY(-12px) scale(0.97);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  max-height: 0;
+}
+
+.floating-mobile-menu--open {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  max-height: 600px;
+}
+
+.floating-mobile-menu__inner {
+  padding: 12px;
+}
+
+.floating-mobile-menu__link {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.25s ease;
+}
+
+.floating-mobile-menu__link:hover,
+.floating-mobile-menu__link--active {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.floating-mobile-menu__link--active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.floating-mobile-menu__divider {
+  margin: 8px 20px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+.floating-mobile-menu__cta {
+  display: block;
+  margin: 8px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.floating-mobile-menu__cta:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 24px -4px rgba(255, 255, 255, 0.1);
+}
+
+/* Backdrop overlay for mobile */
+.floating-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+  animation: backdropFadeIn 0.3s ease forwards;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+@media (max-width: 480px) {
+  .floating-navbar {
+    margin: 10px 12px 0 12px;
+  }
+
+  .floating-navbar--scrolled {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .floating-mobile-menu {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .floating-navbar {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1140px;
+    left: 0;
+    right: 0;
+    margin-left: calc((100% - 1140px) / 2);
+    margin-right: calc((100% - 1140px) / 2);
+  }
+
+  .floating-navbar--scrolled {
+    max-width: 1060px;
+    margin-left: calc((100% - 1060px) / 2);
+    margin-right: calc((100% - 1060px) / 2);
+  }
+}

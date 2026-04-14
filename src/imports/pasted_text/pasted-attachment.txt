@@ -1,0 +1,36 @@
+Theme: Premium Dark Mode (deep blacks and charcoal grays) or Sleek Light Mode (off-whites with pastel gradients)—dark mode usually makes glassmorphism pop best for podcasts.
+
+Typography: Clean, sans-serif fonts similar to Apple’s San Francisco (e.g., Inter, SF Pro, or Roboto).
+
+Effects: High background-blur (backdrop-filter), translucent surfaces, thin semi-transparent white/silver borders (1px solid rgba(255,255,255,0.1)), and glossy glowing gradient meshes in the background.
+
+Page-by-Page Prompts for Stitch.ai
+1. Home Page
+Prompt: Generate a modern, ultra-premium landing page for a popular podcast with an Apple-inspired "glassmorphism" design style. Use a sleek, dark-themed background with subtle, slow-moving glowing gradient meshes in the background. Sections required: 1. Hero Section: A cinematic, full-screen layout with a bold headline, a glossy translucent CTA button, and a high-quality cutout image of the podcast hosts. 2. Trending Podcasts: A horizontal scrolling carousel of frosted-glass cards featuring podcast thumbnails, glowing borders, and clean typography. 3. Apply For Point Of View: A wide, translucent banner section with a sleek CTA to apply as a guest. 4. Exclusive Courses: A grid of 3 premium glass cards highlighting premium educational content. 5. Monthly Subscription: A pricing or tier section using glossy, semi-transparent cards highlighting VIP benefits. 6. Our Channels: A minimalist grid showing YouTube, Spotify, and Apple Podcast icons wrapped in glossy pill-shapes. 7. Get Connected: A beautiful, frosted-glass footer with social links and newsletter signup. Smooth scroll animations throughout.
+
+2. Courses
+Prompt: Create an "Exclusive Courses" catalog page using an ultra-modern, Apple-style transparent and glossy UI. The page should feature a clean header with a subtle background blur. Below the header, design a stunning masonry or symmetrical grid of course cards. Each card must be a frosted-glass container (glassmorphism) with a 1px glowing translucent border, a high-quality video thumbnail, a title, course duration, and a glossy "Enroll" button. The background of the page should be minimalist but feature deep, rich, abstract ambient lights to make the transparent cards pop.
+
+3. Point of View (Application Page)
+Prompt: Design a "Point of View" guest application page with a highly polished, premium glassmorphic aesthetic. The layout should be split: the left side featuring a large, engaging typography-driven manifesto about being on the podcast, and the right side featuring an application form. The form should be housed within a sleek, translucent frosted-glass panel. The input fields should also be semi-transparent with soft inner shadows and glossy hover states. Include a vibrant, glossy gradient "Submit Application" button.
+
+4. Matrix Membership
+Prompt: Generate a high-end product and workflow page for an exclusive "Matrix Membership." Design this like an Apple product launch page. Use a dark, cinematic theme with spotlight effects. Include a striking Hero section introducing the membership. Follow this with a "Features" section using alternating left/right layouts with text on one side and glossy, floating 3D glass UI elements on the other. Include a step-by-step "How it Works" workflow utilizing a vertical timeline with glowing nodes and frosted glass informational cards. End with a bold, premium CTA section.
+
+5. Documentaries
+Prompt: Design a cinematic "Documentaries" page with a locked-content premium vibe, utilizing an Apple-inspired glossy and transparent UI. Sections required: 1. Hero section: A massive, edge-to-edge video thumbnail background with a heavy frosted-glass overlay at the bottom containing the title and a lock icon. 2. Become An Exclusive Member: A prominent, glowing banner prompting users to unlock the content. 3. Membership Fee: A beautifully designed pricing card that looks like a transparent glass credit card floating in space. Include the text "Membership Fee: XXXX PKR/Month" and a securely styled, frosted glass accordion section below it that expands to reveal Bank Details with a clean "Copy to clipboard" icon.
+
+6. Merch (E-commerce Store)
+Prompt: Create an e-commerce "Merch" storefront page with a premium, minimalist Apple-store aesthetic. The background should be clean. The product grid should feature large, high-resolution images of apparel. Instead of standard solid boxes, use subtle, transparent glassmorphic backgrounds for the product cards that only appear on hover, alongside a glossy "Add to Cart" pill-shaped button that fades in. The typography should be highly legible, minimalist, and perfectly aligned.
+
+7. Cart Page
+Prompt: Design an elegant, high-end e-commerce Cart page. The layout should feature a two-column design. The left column lists the cart items, featuring small product thumbnails and clean quantity selectors with glossy, smooth UI toggles. The right column should be a sticky "Order Summary" panel designed as a frosted-glass card with a subtle background blur, summarizing the subtotal, taxes, and total. Include a prominent, glossy, Apple-style "Proceed to Checkout" button.
+
+8. Payment Method
+Prompt: Generate a modern, trust-inspiring "Payment Method" page using a glossy, transparent UI style. The page should consist of a centered, premium glassmorphic container divided into three clear steps. 1. Buy via WhatsApp: A prominent, glowing green but translucent button with the WhatsApp logo. 2. Payment Instructions: A clean, bulleted list utilizing custom minimalist icons. 3. Bank Details: A beautifully formatted section resembling a digital bank card made of frosted glass, displaying Account Title, IBAN, and Account Number with sleek "Copy" buttons next to each field.
+
+9. Login Page
+Prompt: Design an ultra-premium Login page. The background should be a full-screen, fluid, abstract gradient mesh (resembling macOS wallpapers). In the center, place a perfectly proportioned frosted-glass card (glassmorphism) with high backdrop-blur and a thin translucent border. Inside the card, include sleek, transparent input fields for Email and Password, a glossy "Sign In" button, and minimalist social login icons (Google/Apple) housed in translucent circular buttons.
+
+10. Signup Page
+Prompt: Design a stunning Signup page matching an Apple-inspired premium aesthetic. Use a full-screen, deep abstract gradient background. Center a large, elegant frosted-glass container with a high blur effect. The form should include transparent input fields for Name, Email, Password, and Confirm Password with smooth, glowing focus states. Include a glossy primary "Create Account" button and a subtle, clean text link at the bottom saying "Already have an account? Log in" to maintain a seamless user experience.
