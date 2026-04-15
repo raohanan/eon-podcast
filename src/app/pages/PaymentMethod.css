@@ -1,0 +1,709 @@
+/* ============================================================
+   PAYMENT METHOD — Bespoke Concierge Checkout
+   Mobile-First Design
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+.pay-page {
+  position: relative;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* ── Midnight Ambient ── */
+.pay-page__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pay-page__glow {
+  position: absolute;
+  bottom: -10%;
+  left: -5%;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+  filter: blur(80px);
+  animation: midnightPulse 18s ease-in-out infinite;
+}
+
+.pay-page__glow--2 {
+  bottom: auto;
+  top: 10%;
+  left: auto;
+  right: -8%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+  animation-delay: 5s;
+}
+
+@keyframes midnightPulse {
+  0%,100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+
+/* ============================================================
+   SECURE HEADER
+   ============================================================ */
+.pay-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px 32px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pay-header__lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  margin-bottom: 16px;
+}
+
+.pay-header__lock svg {
+  width: 18px;
+  height: 18px;
+  color: #22c55e;
+}
+
+.pay-header__title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.pay-header__sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 768px) {
+  .pay-header {
+    padding: 60px 48px 40px;
+  }
+  .pay-header__title {
+    font-size: 42px;
+  }
+  .pay-header__sub {
+    font-size: 15px;
+  }
+}
+
+
+/* ============================================================
+   METHOD TOGGLES — Two Glass Vaults
+   ============================================================ */
+.pay-toggles {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 28px;
+  max-width: 700px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pay-toggle {
+  position: relative;
+  padding: 24px 18px;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(155deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    0 4px 20px -6px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pay-toggle:hover {
+  transform: translateY(-3px);
+}
+
+/* Active states */
+.pay-toggle--whatsapp.pay-toggle--active {
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(34, 197, 94, 0.06),
+    0 8px 32px -8px rgba(0, 0, 0, 0.4),
+    0 0 40px -10px rgba(34, 197, 94, 0.1);
+}
+
+.pay-toggle--bank.pay-toggle--active {
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 8px 32px -8px rgba(0, 0, 0, 0.4),
+    0 0 40px -10px rgba(148, 163, 184, 0.08);
+}
+
+.pay-toggle--whatsapp:hover {
+  border-color: rgba(34, 197, 94, 0.2);
+  box-shadow:
+    inset 0 1px 0 0 rgba(34, 197, 94, 0.04),
+    0 6px 24px -6px rgba(0, 0, 0, 0.4),
+    0 0 30px -8px rgba(34, 197, 94, 0.08);
+}
+
+.pay-toggle--bank:hover {
+  border-color: rgba(148, 163, 184, 0.15);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 6px 24px -6px rgba(0, 0, 0, 0.4),
+    0 0 30px -8px rgba(148, 163, 184, 0.05);
+}
+
+.pay-toggle__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.pay-toggle--whatsapp .pay-toggle__icon {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.pay-toggle--whatsapp .pay-toggle__icon svg {
+  width: 22px;
+  height: 22px;
+  color: #22c55e;
+}
+
+.pay-toggle--bank .pay-toggle__icon {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.pay-toggle--bank .pay-toggle__icon svg {
+  width: 22px;
+  height: 22px;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.pay-toggle__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.pay-toggle__desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1.4;
+}
+
+/* Active indicator dot */
+.pay-toggle__dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pay-toggle--active .pay-toggle__dot {
+  opacity: 1;
+}
+
+.pay-toggle--whatsapp .pay-toggle__dot { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.4); }
+.pay-toggle--bank .pay-toggle__dot { background: #94a3b8; box-shadow: 0 0 8px rgba(148,163,184,0.3); }
+
+@media (min-width: 768px) {
+  .pay-toggles {
+    padding: 0 48px 32px;
+    gap: 16px;
+  }
+  .pay-toggle {
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+  .pay-toggle__icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+  }
+  .pay-toggle__name {
+    font-size: 16px;
+  }
+  .pay-toggle__desc {
+    font-size: 12px;
+  }
+}
+
+
+/* ============================================================
+   DYNAMIC DETAIL PANEL
+   ============================================================ */
+.pay-details {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 60px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pay-details__panel {
+  padding: 28px 20px;
+  border-radius: 24px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(40px) saturate(170%);
+  -webkit-backdrop-filter: blur(40px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 16px 64px -16px rgba(0, 0, 0, 0.5);
+}
+
+.pay-details__shine {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* ── Bank Card (Digital Credit Card look) ── */
+.pay-bank-card {
+  padding: 24px 20px;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.08) 0%,
+    rgba(59, 130, 246, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.pay-bank-card__shimmer {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 52%,
+    transparent 65%
+  );
+  animation: cardShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cardShimmer {
+  0% { transform: translateX(-60%) translateY(-60%) rotate(25deg); }
+  100% { transform: translateX(60%) translateY(60%) rotate(25deg); }
+}
+
+.pay-bank-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.pay-bank-card__bank-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.04em;
+}
+
+.pay-bank-card__secure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(34, 197, 94, 0.6);
+}
+
+.pay-bank-card__secure svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Bank field rows */
+.pay-bank-field {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.pay-bank-field:last-child {
+  border-bottom: none;
+}
+
+.pay-bank-field__label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.25);
+  margin-bottom: 5px;
+}
+
+.pay-bank-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pay-bank-field__value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.05em;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-bank-field__value--title {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Copy button */
+.pay-copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.pay-copy-btn:hover {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.pay-copy-btn svg {
+  width: 13px;
+  height: 13px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pay-copy-btn--copied {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.pay-copy-btn--copied svg {
+  color: #22c55e;
+}
+
+/* ── WhatsApp Panel ── */
+.pay-whatsapp__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.pay-whatsapp__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 0;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(22, 163, 74, 0.3));
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pay-whatsapp__btn:hover {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.4), rgba(22, 163, 74, 0.45));
+  border-color: rgba(34, 197, 94, 0.5);
+  box-shadow:
+    0 0 40px -8px rgba(34, 197, 94, 0.2),
+    0 0 80px -16px rgba(34, 197, 94, 0.1);
+  transform: translateY(-2px);
+}
+
+.pay-whatsapp__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Liquid glass sweep */
+.pay-whatsapp__btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 70%
+  );
+  animation: liquidSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes liquidSweep {
+  0% { transform: translateX(-60%) translateY(-60%) rotate(25deg); }
+  100% { transform: translateX(60%) translateY(60%) rotate(25deg); }
+}
+
+.pay-whatsapp__steps {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pay-whatsapp__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pay-whatsapp__step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(34, 197, 94, 0.7);
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   PROOF OF PAYMENT UPLOAD
+   ============================================================ */
+.pay-upload {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pay-upload__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 12px;
+}
+
+.pay-upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  border: 1px dashed rgba(139, 92, 246, 0.2);
+  background: rgba(139, 92, 246, 0.02);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pay-upload__zone:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.04);
+}
+
+.pay-upload__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(139, 92, 246, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+.pay-upload__icon svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(139, 92, 246, 0.5);
+}
+
+.pay-upload__text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+.pay-upload__text strong {
+  color: rgba(139, 92, 246, 0.7);
+  font-weight: 600;
+}
+
+.pay-upload__hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* File selected state */
+.pay-upload__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  font-size: 12px;
+  color: rgba(34, 197, 94, 0.7);
+  font-weight: 600;
+}
+
+.pay-upload__file svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ============================================================
+   SECURITY NOTICE
+   ============================================================ */
+.pay-security {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 80px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pay-security__card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(34, 197, 94, 0.03);
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pay-security__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.pay-security__icon svg {
+  width: 14px;
+  height: 14px;
+  color: rgba(34, 197, 94, 0.6);
+}
+
+.pay-security__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 3px;
+}
+
+.pay-security__desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .pay-details {
+    padding: 0 48px 60px;
+  }
+  .pay-details__panel {
+    padding: 36px 32px;
+    border-radius: 28px;
+  }
+  .pay-bank-card {
+    padding: 28px 24px;
+    border-radius: 22px;
+  }
+  .pay-bank-field__value {
+    font-size: 15px;
+  }
+  .pay-security {
+    padding: 0 48px 100px;
+  }
+}
