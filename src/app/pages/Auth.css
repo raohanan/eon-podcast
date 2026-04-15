@@ -1,0 +1,538 @@
+/* ============================================================
+   AUTH GATEWAY — Login & Signup
+   Shared Styles, Mobile-First Design
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.auth-gateway {
+  position: relative;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 60px;
+  overflow: hidden;
+}
+
+/* ── Cinematic Void Background ── */
+.auth-gateway__void {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-gateway__mesh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: screen;
+}
+
+.auth-gateway__mesh--1 {
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 65%);
+  animation: meshDrift1 28s ease-in-out infinite;
+}
+
+.auth-gateway__mesh--2 {
+  width: 500px;
+  height: 500px;
+  bottom: -5%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 65%);
+  animation: meshDrift2 32s ease-in-out infinite;
+}
+
+.auth-gateway__mesh--3 {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  left: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.04) 0%, transparent 60%);
+  animation: meshDrift3 24s ease-in-out infinite;
+}
+
+@keyframes meshDrift1 {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, 40px) scale(1.1); }
+}
+@keyframes meshDrift2 {
+  0%,100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(40px, -30px) scale(0.95); }
+}
+@keyframes meshDrift3 {
+  0%,100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.6; }
+}
+
+
+/* ============================================================
+   THE MONOLITH — Central Glass Panel
+   ============================================================ */
+.auth-monolith {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-monolith__card {
+  position: relative;
+  padding: 36px 24px 32px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.025) 50%,
+    rgba(139, 92, 246, 0.02) 100%
+  );
+  backdrop-filter: blur(44px) saturate(180%);
+  -webkit-backdrop-filter: blur(44px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 30px 100px -25px rgba(0, 0, 0, 0.7),
+    0 0 60px -15px rgba(139, 92, 246, 0.05);
+}
+
+/* Edge illumination */
+.auth-monolith__edge-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 29px;
+  background: linear-gradient(
+    160deg,
+    rgba(139, 92, 246, 0.08) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(59, 130, 246, 0.06) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Top shine */
+.auth-monolith__shine {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .auth-monolith__card {
+    padding: 44px 36px 40px;
+    border-radius: 32px;
+  }
+}
+
+
+/* ============================================================
+   HEADER — Logo + Tagline
+   ============================================================ */
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-header__logo {
+  height: 36px;
+  margin: 0 auto 20px;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.15));
+}
+
+.auth-header__tagline {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   LIQUID GLASS INPUTS
+   ============================================================ */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-field {
+  position: relative;
+}
+
+.auth-field__icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+.auth-field__input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 400;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 2px 6px -2px rgba(0, 0, 0, 0.2);
+  outline: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-field__input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 300;
+}
+
+.auth-field__input:focus {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 2px 6px -2px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(34, 211, 238, 0.08);
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+.auth-field__input:focus ~ .auth-field__icon,
+.auth-field:focus-within .auth-field__icon {
+  color: rgba(34, 211, 238, 0.6);
+}
+
+/* Password toggle */
+.auth-field__toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.auth-field__toggle svg {
+  width: 15px;
+  height: 15px;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.3s ease;
+}
+
+.auth-field__toggle:hover svg {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-field__input--password {
+  padding-right: 52px;
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD LINK
+   ============================================================ */
+.auth-forgot {
+  text-align: right;
+  margin-top: -4px;
+}
+
+.auth-forgot a {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.auth-forgot a:hover {
+  color: rgba(139, 92, 246, 0.7);
+}
+
+
+/* ============================================================
+   CTA BUTTONS
+   ============================================================ */
+.auth-submit {
+  width: 100%;
+  padding: 16px 0;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  margin-top: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+}
+
+/* Login — Deep Purple with pulse */
+.auth-submit--login {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  box-shadow: 0 4px 20px -4px rgba(124, 58, 237, 0.3);
+}
+
+.auth-submit--login:hover {
+  box-shadow:
+    0 8px 32px -4px rgba(124, 58, 237, 0.4),
+    0 0 40px -8px rgba(124, 58, 237, 0.2);
+}
+
+/* Signup — Electric Blue */
+.auth-submit--signup {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 4px 20px -4px rgba(59, 130, 246, 0.3);
+}
+
+.auth-submit--signup:hover {
+  box-shadow:
+    0 8px 32px -4px rgba(59, 130, 246, 0.4),
+    0 0 40px -8px rgba(59, 130, 246, 0.2);
+}
+
+/* Refraction sweep */
+.auth-submit::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 70%
+  );
+  animation: submitSweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes submitSweep {
+  0% { transform: translateX(-60%) translateY(-60%) rotate(25deg); }
+  100% { transform: translateX(60%) translateY(60%) rotate(25deg); }
+}
+
+/* Slow pulse (login only) */
+.auth-submit--login {
+  animation: loginPulse 3s ease-in-out infinite;
+}
+
+@keyframes loginPulse {
+  0%,100% { box-shadow: 0 4px 20px -4px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 4px 32px -4px rgba(124, 58, 237, 0.5), 0 0 50px -10px rgba(124, 58, 237, 0.15); }
+}
+
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.auth-divider__line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.auth-divider__text {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   SOCIAL GLASS ORBS
+   ============================================================ */
+.auth-socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.auth-social-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.auth-social-orb:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.3);
+}
+
+.auth-social-orb svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-social-orb:hover svg {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ============================================================
+   SWITCH LINK (Login ↔ Signup)
+   ============================================================ */
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.auth-switch a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.auth-switch a:hover {
+  color: #fff;
+}
+
+
+/* ============================================================
+   TERMS CHECKBOX
+   ============================================================ */
+.auth-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.auth-terms__check {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.auth-terms__check input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.auth-terms__box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.auth-terms__check input:checked + .auth-terms__box {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.auth-terms__box svg {
+  width: 12px;
+  height: 12px;
+  color: #3b82f6;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.auth-terms__check input:checked + .auth-terms__box svg {
+  opacity: 1;
+}
+
+.auth-terms__text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1.5;
+}
+
+.auth-terms__text a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.auth-terms__text a:hover {
+  color: #fff;
+}
+
+
+/* ============================================================
+   OPTIONAL FIELD HINT (Matrix Code)
+   ============================================================ */
+.auth-field__optional {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.15);
+  z-index: 2;
+  pointer-events: none;
+}
